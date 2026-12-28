@@ -10,6 +10,7 @@
 :root{--bg:#e6eff8;--card:#fff;--ink:#1b2a4e;--sub:#51617f;--line:#cbd8e8;--main:#2747a6;--on-main:#fff;--soft:#f2f6fb;--heart:#e8446a;--warn:#a3262a;--warn-bg:#ffe9e4;--shade:rgba(20,32,66,.45)}
 [data-theme=bunny]{--bg:#fde8ee;--ink:#4a2338;--sub:#7a5165;--line:#f2c9d6;--main:#b5305f;--soft:#fff5f8;--shade:rgba(74,35,56,.42);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23fff' opacity='.75'%3E%3Ccircle cx='20' cy='17' r='5'/%3E%3Ccircle cx='27' cy='22' r='5'/%3E%3Ccircle cx='24' cy='30' r='5'/%3E%3Ccircle cx='16' cy='30' r='5'/%3E%3Ccircle cx='13' cy='22' r='5'/%3E%3Ccircle cx='66' cy='68' r='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='24' r='3.500' fill='%23ffd37a'/%3E%3C/svg%3E")}
 [data-theme=dino]{--bg:#dcf1f1;--ink:#17364a;--sub:#446072;--line:#b4dcdd;--main:#0b6a74;--soft:#f1fafa;--shade:rgba(23,54,74,.45);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M22 10l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='70' cy='68' r='6' fill='%23ffd98a' opacity='.7'/%3E%3Ccircle cx='82' cy='26' r='3' fill='%23fff'/%3E%3C/svg%3E")}
+[data-theme=parent]{--bg:#efe9df;--card:#fffdf9;--ink:#3b1a24;--sub:#735a5f;--line:#d8ccb8;--main:#7b1e36;--soft:#f7f2e9;--shade:rgba(59,26,36,.5);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 0L56 28 28 56 0 28Z' fill='none' stroke='%23d9ccb4' stroke-width='.7' opacity='.7'/%3E%3Cpath d='M28 25L31 28 28 31 25 28Z' fill='%23c9b68f' opacity='.55'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
@@ -178,6 +179,15 @@ fieldset{border:0;padding:0;min-width:0}legend{font-size:14px;font-weight:600;pa
 @media(max-width:420px){#mode button{padding:0 9px}#mbar{flex-wrap:nowrap;gap:6px}#mbar .step{width:36px;flex:none}#mbar input{min-width:0;padding:0 6px;font-size:15px}#mbar button:last-child{padding:0 10px}.two,.hm{gap:6px}.hm select{padding:0 2px;font-size:15px}dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @page{size:A4;margin:14mm}
+@media screen{
+ [data-theme=parent] :is(h1,h2){font-family:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",AppleMyungjo,"Apple Myungjo",Batang,serif;letter-spacing:.01em}
+ [data-theme=parent] :is(button,.seg){border-radius:8px}[data-theme=parent] .seg button{border-radius:6px}[data-theme=parent] :is(input,select,textarea){border-radius:8px}
+ [data-theme=parent] :is(#panel,.vw,dialog){border-radius:12px;border:1px solid var(--line)}[data-theme=parent] .my{border-radius:0}[data-theme=parent] .my .bar{width:5px}
+ [data-theme=parent] header{border-bottom:1px solid var(--line)}[data-theme=parent] main{padding-top:10px}
+ [data-theme=parent] #wheel .sg.em:hover path{fill:#e9dfcb}
+ [data-theme=parent] :is(.kd,.bar,.sw label,.my .tag){filter:saturate(.55)}[data-theme=parent] #wheel .sg:not(.em) path{filter:saturate(.5)}
+ [data-theme=parent] .sg.em text{fill:#a67c2e}[data-theme=parent] #bSet{color:#a67c2e}[data-theme=parent] .seg button[aria-pressed=true],[data-theme=parent] #demo{background:var(--main)}[data-theme=parent] .kd [class^=st]{opacity:.8}
+}
 @media print{
  html,body{height:auto;overflow:visible;background:var(--card)}
  #app,#gate,#toast,dialog{display:none!important}
@@ -203,7 +213,7 @@ fieldset{border:0;padding:0;min-width:0}legend{font-size:14px;font-weight:600;pa
  <button class="pri" id="gB" hidden>Google 계정으로 로그인</button><button id="gO" hidden>다른 계정으로 로그인</button></div>
 <div id="app" hidden>
  <div id="demo" hidden>미리보기입니다. 입력한 내용은 저장되지 않아요.</div>
- <header><button id="pet" type="button" aria-label="아이 이름과 친구 바꾸기"></button><div class="ttl"><div class="tl"><h1 id="title"></h1><button id="bSet" type="button" aria-label="아이 이름과 친구 바꾸기">✎</button></div><div id="status" role="status"></div></div>
+ <header><button id="pet" type="button" aria-label="방학 날짜와 로그아웃"></button><div class="ttl"><div class="tl"><h1 id="title"></h1><button id="bSet" type="button" aria-label="방학 날짜와 로그아웃">✎</button></div><div id="status" role="status"></div></div>
   <button id="bPrint">인쇄</button></header>
  <main>
   <div id="vPlan"><div class="seg" id="mode" role="group" aria-label="보기 모드"></div><div id="wheel"></div>
@@ -224,7 +234,7 @@ fieldset{border:0;padding:0;min-width:0}legend{font-size:14px;font-weight:600;pa
 <script>
 /* ===== 여기만 바꾸세요: Firebase 콘솔 > 프로젝트 설정 > 내 앱 의 값 =====
    이 값은 비밀번호가 아닙니다. 데이터는 Firestore 보안 규칙이 지킵니다.
-   아이 이름은 여기에 적지 말고, 로그인한 뒤 제목 옆 연필(✎)을 눌러 입력하세요. */
+   아이 이름은 이 파일에 적지 마세요. */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyApznjQzlUwBMRMsF4NoWcaoozyidBYnT0",
   authDomain: "winter-vacation-planner.firebaseapp.com",
@@ -274,17 +284,19 @@ const FOOD={
  d:`<path d="M36 26q-5-7 0-13M50 24q-5-7 0-13M64 26q-5-7 0-13" stroke="#b9a5b5" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="18" y="42" width="64" height="42" rx="14" fill="#e58a4b"/><rect x="12" y="34" width="76" height="12" rx="6" fill="#c96f35"/><path d="M8 54h10v10H8zM82 54h10v10H82z" fill="#c96f35"/><path d="M50 74c-6-7-12 1-6 5l6 4 6-4c6-4 0-12-6-5z" fill="#fff"/>`};
 const pic=m=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 100 100');e.setAttribute('aria-hidden','true');e.innerHTML=m;return e};
 const THEMES={bunny:['토끼 정원',['som','bam']],dino:['공룡 탐험대',['kong','dudu']]};
-const pets=()=>(THEMES[S.theme]||THEMES.bunny)[1];
+ART.leaf=`<g transform="translate(50 52)"><g fill="none" stroke="#b08d4c" stroke-width="1.8" stroke-linecap="round"><path d="M-3 37C-34 30-42-4-23-31"/><path d="M3 37C34 30 42-4 23-31"/></g>${[-1,1].map(d=>[[13,33,68],[25,24,42],[32,11,18],[34,-4,-4],[31,-18,-20]].map(([x,y,t],i)=>`<ellipse cx="${d*x}" cy="${y}" rx="4" ry="9" fill="${i%2?'#c9a24f':'#a67c2e'}" transform="rotate(${d*(t+38)} ${d*x} ${y})"/><ellipse cx="${d*(x-9)}" cy="${y-3}" rx="3" ry="7" fill="${i%2?'#a67c2e':'#e0c583'}" transform="rotate(${d*(t-42)} ${d*(x-9)} ${y-3})"/>`).join('')).join('')}<path d="M0-13L4 0 0 13-4 0Z" fill="#b08d4c"/><circle cx="0" cy="37" r="3" fill="#b08d4c"/></g>`;
+const calm=()=>par()&&U.view!=='wish';
+const pets=()=>calm()?['leaf','leaf']:(THEMES[S.theme]||THEMES.bunny)[1];
 const SLOTS=[['b','아침'],['s1','오전 간식'],['l','점심'],['s2','오후 간식'],['d','저녁']];
 const blank=()=>({pblocks:{},theme:'bunny',meals:{},habitDone:{},habits:{h1:{text:'스스로 정한 시간에 일어나기',at:1},h2:{text:'이부자리 정리',at:2},h3:{text:'스트레칭',at:3}},childName:'',start:'',end:'',blocks:{},acts:{},wishes:{}});
 /* 첫째 일정은 지금까지 저장된 자리 그대로, 둘째 일정은 kid2 안에 저장합니다. 식단, 방학 날짜, 부모 일정은 함께 씁니다. */
 const KIDS=[1,2],OWNKEY=['childName','theme','blocks','acts','wishes','habits','habitDone','ev'];
 const at=(k,p)=>k===2&&OWNKEY.includes(p.split('.')[0])?'kid2.'+p:p;
-const starter=v=>({childName:'',theme:v.theme==='dino'?'bunny':'dino',ev:2,blocks:Object.fromEntries(Object.entries(v.blocks).map(([id,b])=>[id,{...b,v:2}])),acts:{},wishes:{},habits:blank().habits,habitDone:{}});
-const split=d=>{const a=norm(d);return{1:a,2:norm({...(d.kid2||starter(a)),meals:a.meals,start:a.start,end:a.end,pblocks:a.pblocks}),ready:!!d.kid2}};
+const starter=v=>({childName:'',theme:'dino',ev:2,blocks:Object.fromEntries(Object.entries(v.blocks).map(([id,b])=>[id,{...b,v:2}])),acts:{},wishes:{},habits:blank().habits,habitDone:{}});
+const split=d=>{const a=norm({...d,theme:'bunny'});return{1:a,2:norm({...(d.kid2||starter(a)),theme:'dino',meals:a.meals,start:a.start,end:a.end,pblocks:a.pblocks}),ready:!!d.kid2}};
 let V={1:blank(),2:blank(),ready:false},S=V[1],store=null;
 const save=up=>{if(U.kid===2&&!V.ready){toast('둘째 계획표를 준비하고 있어요. 잠시 후 다시 해 주세요.');return}store(Object.fromEntries(Object.entries(up).map(([p,v])=>[at(U.kid,p),v])))};
-const kname=k=>V[k].childName||['첫째','둘째'][k-1];
+const kname=k=>['첫째','둘째'][k-1];
 const asKid=(k,f)=>{const o=S;S=V[k];try{return f()}finally{S=o}};
 const setKid=k=>{if(k!==U.kid){U.kid=k;U.pg={};U.bid=null;shown=null}S=V[k]};
 let U={kid:1,view:'plan',who:'kid',panel:'day',hl:false,mode:'group',date:ymd(new Date()),group:GROUPS[0],filter:'all',pg:{}};
@@ -335,12 +347,12 @@ function ringText(t,a,len,R=243,W=45){const mid=a+len/2,deg=(mid/4)%360,al=2*Mat
 function wheel(print,pa=!print&&par()){
  const v=s('svg',{viewBox:'0 0 640 640',role:'group','aria-label':pa?'아이와 부모의 24시간 계획표':'24시간 생활 계획표'});
  v.append(s('circle',{cx:320,cy:320,r:314,fill:'#fff'}));
- if(pa){const K=s('g',{class:'kd'},s('circle',{cx:320,cy:320,r:216,fill:dim('#7d86a0')}));v.append(K);
+ if(pa){const K=s('g',{class:'kd'},s('circle',{cx:320,cy:320,r:216,fill:'#541a2a'}));v.append(K);
   [[1,136,207],[2,50,124]].forEach(([k,r0,r1])=>asKid(k,()=>{blocks().forEach(b=>{const len=((b.end-b.start)%1440+1440)%1440||1440,g=s('g',{class:'pg'},s('title',{},`${kname(k)} ${bname(b)} ${fmt(b.start)}~${fmt(b.end)}`),s('path',{d:arc(r0,r1,b.start,b.end),fill:dim(b.color)}));
     if(b.type===NIGHT&&len>=180)[[.12,.8,.8],[.24,.25,.6],[.36,.75,.5],[.66,.3,.7],[.78,.8,.6],[.9,.35,.8]].forEach(([f,q,z],i)=>{const[x,y]=P(r0+(r1-r0)*q,b.start+len*f);g.append(s('path',{class:'st'+i%3,d:'M0-9Q1.3-1.3 9 0 1.3 1.3 0 9-1.3 1.3-9 0-1.3-1.3 0-9Z',transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z})`}))});
     g.append(ringText(bname(b),b.start,len,(r0+r1)/2,r1-r0-6)||'');K.append(g)});
    if(!print)dayActs(U.date).forEach(a=>K.append(s('path',{d:arc(r1+1,r1+7,a.start,a.end),fill:dim(gcol(a.group)),stroke:'#dfe5f2','stroke-width':.8})))}));
-  v.append(s('circle',{cx:320,cy:320,r:46,fill:'#fff'}));const cut=t=>t.length>7?t.slice(0,6)+'…':t;['바깥: 나','가운데: '+cut(kname(1)),'안쪽: '+cut(kname(2))].forEach((t,i)=>v.append(s('text',{x:2,y:18+i*21,'font-size':16,'font-weight':600},t)))}
+  v.append(s('circle',{cx:320,cy:320,r:46,fill:'#fff',stroke:'#b08d4c','stroke-width':1.5}),s('circle',{cx:320,cy:320,r:311,fill:'none',stroke:'#b08d4c','stroke-width':1.2}),s('circle',{cx:320,cy:320,r:306,fill:'none',stroke:'#b08d4c','stroke-width':.6}));const cut=t=>t.length>7?t.slice(0,6)+'…':t;['바깥: 나','가운데: '+cut(kname(1)),'안쪽: '+cut(kname(2))].forEach((t,i)=>v.append(s('text',{x:2,y:18+i*21,'font-size':16,'font-weight':600},t)))}
  const seg=(b,fill,label,click)=>{const len=((b.end-b.start)%1440+1440)%1440||1440,mid=b.start+len/2,deg=(mid/4)%360;
   const g=s('g',print?{class:'pg'}:{class:'sg'+(U.hl&&U.panel==='day'&&b.type===U.group?' on':''),role:'button',tabindex:0,'data-k':'s'+(b.id||'g'+b.start),'aria-label':`${label} ${fmt(b.start)}부터 ${fmt(b.end)}까지`,on:{click,keydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click()}}}});
   g.append(s('path',{d:arc(46,250,b.start,b.end),fill}));if(dark(fill))g.classList.add('lt');
@@ -355,11 +367,11 @@ function wheel(print,pa=!print&&par()){
  for(let i=0;i<24;i++){const m=i*60,a=P(272,m),c=P(278,m),t=P(294,m),big=i%6===0;v.append(s('line',{x1:a[0],y1:a[1],x2:c[0],y2:c[1],stroke:'#51617f','stroke-width':big?3:1.5}),s('text',{x:t[0],y:t[1],'text-anchor':'middle','dominant-baseline':'central','font-size':big?20:15,'font-weight':big?800:500},String(i)))}
  if(pa){const ring=(a,b,fill,label,name,key,click)=>{const len=((b-a)%1440+1440)%1440||1440,g=s('g',print?{class:'pg'}:{class:'sg'+(name?'':' em'),role:'button',tabindex:0,'data-k':key,'aria-label':label,on:{click,keydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click()}}}});
    g.append(s('path',{d:arc(218,268,a,b),fill}));if(dark(fill))g.classList.add('lt');if(name)g.append(s('title',{},label),ringText(name,a,len)||'');else if(!print&&len>=20){const[x,y]=P(243,a+len/2);g.append(s('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':20,'font-weight':700},'+'))}v.append(g)};
-  openTimes().forEach(([a,b])=>ring(a,b,'#EDF2F8',`나의 일정 추가 ${fmt(a)}부터 ${fmt(b)}까지`,'','qg'+a,()=>editMine(null,a,b)));
+  openTimes().forEach(([a,b])=>ring(a,b,'#F5F0E6',`나의 일정 추가 ${fmt(a)}부터 ${fmt(b)}까지`,'','qg'+a,()=>editMine(null,a,b)));
   mine().forEach(m=>ring(m.start,m.end,m.color,`${m.name} ${fmt(m.start)}부터 ${fmt(m.end)}까지`,m.name,'q'+m.id,()=>editMine(m)))}
- const pt=pa?KIDS.map(k=>asKid(k,()=>pets()[V[1].theme===V[2].theme?k-1:0])):pets();pt.forEach((n,i)=>{const g=s('g',{transform:`translate(${i?552:0} 552) scale(.88)`,'aria-hidden':'true'});g.innerHTML=ART[n];v.append(g)});
+ const pt=pa?['leaf','leaf']:pets();pt.forEach((n,i)=>{const g=s('g',{transform:`translate(${i?552:0} 552) scale(.88)`,'aria-hidden':'true'});g.innerHTML=ART[n];v.append(g)});
  if(!print){if(!pa)dayActs(U.date).forEach(a=>v.append(s('path',{d:arc(255,267,a.start,a.end),fill:gcol(a.group),stroke:'#1b2a4e','stroke-width':1.2},s('title',{},`${a.title} ${fmt(a.start)}~${fmt(a.end)}`))));
-  const n=new Date(),m=n.getHours()*60+n.getMinutes(),p=P(pa?268:250,m),q=P(46,m);v.append(s('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'#e8446a','stroke-width':3.5,'stroke-linecap':'round','pointer-events':'none'}));
+  const n=new Date(),m=n.getHours()*60+n.getMinutes(),p=P(pa?268:250,m),q=P(46,m);v.append(s('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:pa?'#a8324a':'#e8446a','stroke-width':pa?2.5:3.5,'stroke-linecap':'round','pointer-events':'none'}));
   v.append(s('text',{x:320,y:pa?315:314,'text-anchor':'middle','font-size':pa?13:15},'지금'),s('text',{x:320,y:pa?335:337,'text-anchor':'middle','font-size':pa?19:21,'font-weight':800},fmt(m)))}
  return v}
 
@@ -518,9 +530,8 @@ function editHabit(a){const x=a&&S.habits[a.habit],l=habitActs(U.date),s0=a?a.st
 function editWish(w){const tx=h('input',{maxlength:80,value:w.text});
  dialog('하고 싶은 활동 수정',[field('하고 싶은 활동',tx)],()=>{const t=tx.value.trim();if(!t)return'하고 싶은 활동을 적어 주세요.';save({[`wishes.${w.id}.text`]:t})},()=>{const up={['wishes.'+w.id]:DEL};linked(w.id).forEach(a=>up[`acts.${a.id}.wishId`]='');save(up)})}
 $('wform').addEventListener('submit',e=>{e.preventDefault();const t=$('wtext').value.trim();if(!t)return;U.filter='all';U.pg.wish=0;save({['wishes.'+uid()]:{text:t,at:Date.now(),done:false,color:HEARTS[Object.keys(S.wishes).length%HEARTS.length]}});$('wtext').value=''});
-const openSet=()=>{const ks=KIDS.map(k=>{const n=h('input',{maxlength:20,value:V[k].childName,autocomplete:'off',placeholder:['첫째','둘째'][k-1]}),th=h('div',{class:'th',role:'group','aria-label':`키즈 모드 ${k} 친구`},Object.entries(THEMES).map(([t,[nm,c]])=>h('label',{},h('input',{type:'radio',name:'th'+k,value:t,checked:t===V[k].theme}),h('span',{},pic(ART[c[0]])),nm)));return{k,n,th}}),a=h('input',{type:'date',value:S.start}),b=h('input',{type:'date',value:S.end});
- dialog('아이 이름과 친구',[...ks.map(x=>h('div',{class:'kset'},field(`키즈 모드 ${x.k} 이름`,x.n),x.th)),h('div',{class:'two'},field('방학 시작',a),field('방학 끝',b)),logout&&btn('로그아웃',()=>{$('dlg').close();logout()},{class:'lo'})],()=>{if(a.value&&b.value&&a.value>b.value)return'방학 끝 날짜가 시작보다 빨라요.';if(!V.ready)return'둘째 계획표를 준비하고 있어요. 잠시 후 다시 저장해 주세요.';
-  const up={start:a.value,end:b.value};ks.forEach(({k,n,th})=>{up[at(k,'childName')]=n.value.trim();up[at(k,'theme')]=th.querySelector(':checked').value});store(up)})};
+const openSet=()=>{const a=h('input',{type:'date',value:S.start}),b=h('input',{type:'date',value:S.end});
+ dialog('방학 날짜',[h('div',{class:'two'},field('방학 시작',a),field('방학 끝',b)),logout&&btn('로그아웃',()=>{$('dlg').close();logout()},{class:'lo'})],()=>{if(a.value&&b.value&&a.value>b.value)return'방학 끝 날짜가 시작보다 빨라요.';store({start:a.value,end:b.value})})};
 $('bSet').addEventListener('click',openSet);$('pet').addEventListener('click',openSet);
 
 /* ---------- 인쇄 ---------- */
@@ -542,8 +553,8 @@ addEventListener('afterprint',()=>$('print').replaceChildren());
 
 /* ---------- 화면 그리기 ---------- */
 function render(){if($('app').hidden)return;const k=document.activeElement&&document.activeElement.getAttribute('data-k');
- $('title').textContent=document.title=(U.view==='meal'||U.view==='plan'&&par()?'':kname(U.kid)+'의 ')+'방학 계획표';
- document.documentElement.dataset.theme=THEMES[S.theme]?S.theme:'bunny';$('pet').replaceChildren(pic(ART[pets()[0]]));$('vMeal').hidden=U.view!=='meal';$('vPlan').hidden=U.view!=='plan';$('vWish').hidden=U.view!=='wish';
+ $('title').textContent=document.title=(U.view==='meal'||calm()?'':kname(U.kid)+'의 ')+'방학 계획표';
+ document.documentElement.dataset.theme=calm()?'parent':S.theme;$('pet').replaceChildren(pic(ART[pets()[0]]));$('vMeal').hidden=U.view!=='meal';$('vPlan').hidden=U.view!=='plan';$('vWish').hidden=U.view!=='wish';
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===U.view)));
  if(U.view==='plan'){segm($('mode'),[[1,'키즈 모드 1'],[2,'키즈 모드 2'],['parent','부모 모드']],par()?'parent':U.kid,v=>{if(v==='parent')U.who=v;else{U.who='kid';setKid(v)}U.hl=false;U.panel='day'});$('mDay').textContent=par()?'나의 일정':'스스로 시간표';$('mAdd').textContent=par()?'나의 일정 추가':'생활 그룹 추가';$('wheel').replaceChildren(wheel());panel()}else if(U.view==='meal')mealView();else wishView();
  if(k){const e=[...document.querySelectorAll('[data-k]')].find(x=>x.getAttribute('data-k')===k);if(e)e.focus({preventScroll:true})}}
